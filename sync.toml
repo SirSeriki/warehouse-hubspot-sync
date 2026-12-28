@@ -1,0 +1,30 @@
+# Rows are re-read from this far before the last run, so a row that landed late in
+# the warehouse is still picked up. Rows that didn't change are skipped, so the
+# overlap costs nothing in HubSpot.
+overlap_minutes = 30
+
+# Objects sync in this order.
+[[objects]]
+name = "companies"
+hubspot_type = "companies"
+table = "accounts"
+key_column = "account_id"
+key_property = "warehouse_account_id"   # must be a unique-value property in HubSpot
+updated_column = "updated_at"
+[objects.fields]
+name = "account_name"
+industry = "industry"
+annualrevenue = "revenue"
+is_partner = "is_partner"
+
+[[objects]]
+name = "subscriptions"
+hubspot_type = "2-0000000"              # your custom object's type ID
+table = "plans"
+key_column = "plan_id"
+key_property = "warehouse_plan_id"
+updated_column = "updated_at"
+[objects.fields]
+plan_name = "plan_name"
+start_date = "started_on"
+monthly_amount = "monthly_amount"

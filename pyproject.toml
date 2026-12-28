@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "warehouse-hubspot-sync"
+version = "0.1.0"
+description = "One-way sync from a data warehouse to HubSpot that only sends what changed."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+
+[project.optional-dependencies]
+bigquery = ["google-cloud-bigquery>=3"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+whsync = "whsync.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
